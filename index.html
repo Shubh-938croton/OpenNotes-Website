@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenNotes Atelier — Offline-First Digital Handwriting &amp; Smart Study Studio</title>
+  <meta name="description" content="OpenNotes is a fluid, offline-first Android handwriting notebook with 3D writing instruments, Active Recall Study Tape, Voice-Synced Ink, Math Solver, and Study Page Tags.">
+  <meta name="theme-color" content="#0b0d13">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="atelier-ambient" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--gold"></div>
+    <div class="ambient-glow ambient-glow--cobalt"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="OpenNotes Atelier Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <rect x="4" y="3" width="20" height="26" rx="4" stroke="currentColor" stroke-width="2" />
+            <path d="M9 10h10M9 15h8M17 24l9-9 2.5 2.5-9 9-3.5 1z" stroke="#E5C28F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>OpenNotes</strong>
+          <small>ATELIER STUDIO</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#studio">Features</a>
+        <a href="#architecture">Engine</a>
+        <a href="#gallery">Screenshots</a>
+        <a href="#download">Release v0.18.0</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--ghost btn--sm" href="https://github.com/Shubh-938croton/OpenNotes" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn--gold btn--sm" href="https://github.com/Shubh-938croton/OpenNotes/releases/download/v0.18.0/OpenNotes-v0.18.0.apk">Download APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION + INTERACTIVE INK STUDIO -->
+    <section class="hero" id="top">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="release-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>v0.18.0 Released · 100% Offline Android Studio</span>
+          </div>
+
+          <h1 class="hero-title">Handwriting crafted like <em>ink on archival linen</em>.</h1>
+
+          <p class="hero-subtitle">
+            Built with Jetpack Compose and a hardware-isolated vector ink engine. Sketch fountain calligraphy with wet-meniscus shading, tape over answers for Active Recall, solve handwritten equations offline, and sync voice recordings directly to your ink strokes.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn--gold btn--lg" href="https://github.com/Shubh-938croton/OpenNotes/releases/download/v0.18.0/OpenNotes-v0.18.0.apk">
+              <span>Download v0.18.0 APK</span>
+              <span class="btn-meta">51.4 MB</span>
+            </a>
+            <a class="btn btn--surface btn--lg" href="#studio">Explore Interactive Studio</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric">
+              <dt>Render Latency</dt>
+              <dd>&lt; 0.3ms</dd>
+            </div>
+            <div class="metric">
+              <dt>Verified Suite</dt>
+              <dd>690 Tests</dd>
+            </div>
+            <div class="metric">
+              <dt>Cloud Lock-in</dt>
+              <dd>Zero (Local SQLite)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- LIVE INTERACTIVE HTML5 INK & STUDY TAPE PLAYGROUND -->
+        <div class="hero-stage" id="playground">
+          <div class="tablet-frame" id="hero-tablet">
+            <div class="tablet-topbar">
+              <div class="tablet-tabs">
+                <span class="tablet-tab is-active">
+                  <span class="tab-spine"></span>
+                  Executive Manuscript
+                </span>
+                <span class="tablet-tab">Physics Lab Notes</span>
+              </div>
+              <div class="tablet-top-actions">
+                <button type="button" class="chip-control" id="toggle-demo-btn">Pause Demo</button>
+                <button type="button" class="chip-control" id="clear-ink-btn">Reset Paper</button>
+              </div>
+            </div>
+
+            <div class="tablet-dock" role="toolbar" aria-label="Interactive Ink Studio Tools">
+              <div class="dock-tools">
+                <button type="button" class="dock-btn is-selected" data-tool="pen">
+                  <span class="tool-swatch tool-swatch--cobalt" aria-hidden="true"></span>
+                  Fountain Ink
+                </button>
+                <button type="button" class="dock-btn" data-tool="highlighter">
+                  <span class="tool-swatch tool-swatch--amber" aria-hidden="true"></span>
+                  Highlighter
+                </button>
+                <button type="button" class="dock-btn" data-tool="tape">
+                  <span class="tool-swatch tool-swatch--ruby" aria-hidden="true"></span>
+                  Study Tape
+                </button>
+              </div>
+              <div class="dock-extras">
+                <button type="button" class="dock-btn" id="toggle-ruler-btn">3D Ruler</button>
+                <button type="button" class="dock-btn is-accent" id="peel-all-btn">Peek Answers</button>
+              </div>
+            </div>
+
+            <div class="canvas-viewport heavy-canvas-container" id="ink-demo-container">
+              <canvas id="atelier-ink-canvas" width="960" height="580" aria-label="Interactive digital paper demo where fountain pen strokes animate and Study Tape strips can be clicked to peel open"></canvas>
+              <div class="canvas-hint-pill" id="canvas-hint">
+                Draw anywhere on the parchment or click a crimson Study Tape strip to peel it open
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST & PLATFORM STRIP -->
+    <section class="highlights-strip" aria-label="Core engineering highlights">
+      <div class="container strip-grid">
+        <div class="strip-item scroll-reveal">
+          <span class="strip-kicker">01 · INK PHYSICS</span>
+          <strong>4 Nib Dynamics</strong>
+          <p>Fountain 45° chisel ribbon, Pencil paper-tooth grain shader, Brush marker taper, and Ballpoint cellulose bleed.</p>
+        </div>
+        <div class="strip-item scroll-reveal">
+          <span class="strip-kicker">02 · ACTIVE RECALL</span>
+          <strong>Tap-to-Peel Tape</strong>
+          <p>Mask answers or derivations with opaque Study Tape strips and peel individual concepts during revision.</p>
+        </div>
+        <div class="strip-item scroll-reveal">
+          <span class="strip-kicker">03 · VOICE SYNC</span>
+          <strong>Ink Playback Glow</strong>
+          <p>Link spoken lecture timestamps to written strokes so replaying audio lights up the exact notes you took.</p>
+        </div>
+        <div class="strip-item scroll-reveal">
+          <span class="strip-kicker">04 · ORGANIZATION</span>
+          <strong>Bookmarks &amp; Tags</strong>
+          <p>Star key pages from the top bar and filter notebooks instantly by Exam, Formula, Important, or custom tags.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FEATURE PILLARS (ACCESSIBLE TABLIST) -->
+    <section class="section" id="studio">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="eyebrow">CRAFTED WORKFLOWS</span>
+          <h2>Four studio pillars engineered for deep study.</h2>
+          <p class="pretty-text">Explore how physical stationery acoustics, active-recall memory science, and zero-allocation graphics come together inside one unified tablet canvas.</p>
+        </div>
+
+        <div class="feature-tabs-shell">
+          <div class="tablist" role="tablist" aria-label="OpenNotes Feature Pillars">
+            <button type="button" role="tab" id="tab-writing" aria-selected="true" tabindex="0">Writing Superpowers</button>
+            <button type="button" role="tab" id="tab-study" aria-selected="false" tabindex="-1">Smart Study &amp; Math AI</button>
+            <button type="button" role="tab" id="tab-creative" aria-selected="false" tabindex="-1">Audio Sync &amp; Creative</button>
+            <button type="button" role="tab" id="tab-bookmarks" aria-selected="false" tabindex="-1">Bookmarks &amp; Page Tags</button>
+          </div>
+
+          <div class="tabpanel-stack">
+            <!-- PANEL 1 -->
+            <div role="tabpanel" aria-labelledby="tab-writing" tabindex="0">
+              <div class="panel-card">
+                <div class="panel-copy">
+                  <span class="panel-badge">Writing &amp; Precision</span>
+                  <h3>Zero-latency tactile stationery in 3D.</h3>
+                  <p class="pretty-text">Switch effortlessly across 5 saved Pencil Case presets, snap strokes cleanly along the interactive 3D metallic ruler with 15° magnetic detents, or enter Zoom-to-Write mode for magnified edge-to-edge penmanship.</p>
+                  <ul class="feature-list">
+                    <li><strong>3D Sculpted Instruments:</strong> Custom metallic &amp; wood-grain bevel shaders on Pen, Pencil, Highlighter, and Eraser slots.</li>
+                    <li><strong>Zen Distraction-Free Mode:</strong> Smooth animated chrome hide for pure, full-screen paper immersion.</li>
+                    <li><strong>2-Finger &amp; 3-Finger Gestures:</strong> Instant haptic tap undo/redo + predictive stylus tip extrapolation at 120Hz.</li>
+                  </ul>
+                </div>
+                <figure class="panel-media">
+                  <img
+                    src="assets/pen-instruments.png"
+                    alt="OpenNotes 3D toolbar instruments with live variable-width stroke preview popover on a tablet"
+                    width="2944"
+                    height="1840"
+                    fetchpriority="high">
+                  <figcaption>Live Fountain &amp; Ballpoint StrokePreview compiled via <code>Modifier.drawWithCache</code> on Android tablet.</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- PANEL 2 -->
+            <div role="tabpanel" aria-labelledby="tab-study" hidden>
+              <div class="panel-card">
+                <div class="panel-copy">
+                  <span class="panel-badge">Smart Study &amp; Offline Math</span>
+                  <h3>Active Recall meets an offline algebraic solver.</h3>
+                  <p class="pretty-text">Mask definitions using Study Tape strips with specular sheen, generate offline Flashcards and Quizzes from your handwritten notes, or solve selected equations right on the page without internet access.</p>
+
+                  <!-- LIVE OFFLINE MATH SOLVER WIDGET -->
+                  <div class="math-sandbox" aria-label="Interactive offline math evaluator">
+                    <label for="math-expr-input" class="math-label">Try the Offline Equation Solver:</label>
+                    <div class="math-input-row">
+                      <input id="math-expr-input" type="text" value="x^2 - 5x + 6 = 0" spellcheck="false" autocomplete="off">
+                      <button type="button" class="btn btn--gold btn--sm" id="solve-math-btn">Solve</button>
+                    </div>
+                    <div class="math-presets">
+                      <button type="button" class="preset-pill" data-expr="2x + 5 = 17">2x + 5 = 17</button>
+                      <button type="button" class="preset-pill" data-expr="x^2 - 5x + 6 = 0">x² - 5x + 6 = 0</button>
+                      <button type="button" class="preset-pill" data-expr="2 * (3 + 4) + sqrt(144)">2 × (3 + 4) + √144</button>
+                    </div>
+                    <output class="math-result" id="math-output" for="math-expr-input">Result: <strong>x = 3, 2</strong></output>
+                  </div>
+                </div>
+                <figure class="panel-media">
+                  <img
+                    src="assets/ruler-study-tape.png"
+                    alt="OpenNotes Active Recall Study Mode peeling a crimson masking tape strip beneath the 3D straightedge ruler"
+                    width="2944"
+                    height="1840"
+                    fetchpriority="low"
+                    loading="lazy">
+                  <figcaption>Study Tape stripped open to reveal hidden notes alongside the 0° 3D Straightedge Ruler.</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- PANEL 3 -->
+            <div role="tabpanel" aria-labelledby="tab-creative" hidden>
+              <div class="panel-card">
+                <div class="panel-copy">
+                  <span class="panel-badge">Voice Sync &amp; Creative Objects</span>
+                  <h3>Record lectures tied to your strokes, drop stamps, and pin callouts.</h3>
+                  <p class="pretty-text">Every stroke authored during a recording stores its exact audio clip ID and millisecond offset. Play back lectures while watching strokes glow in amber lockstep, pin color-coded Sticky Notes with zero drag jitter, and stamp reusable vector shapes.</p>
+                  <ul class="feature-list">
+                    <li><strong>Isolated 65ms Audio State:</strong> Live playback scrubber and ink glow run in isolated Compose state with zero screen recomposition.</li>
+                    <li><strong>Stickers &amp; Custom Stamps:</strong> Built-in vector seals &amp; XY axes plus "Stamp +" to save any lassoed sketch.</li>
+                    <li><strong>Debounced Sticky Notes:</strong> Smooth continuous dragging with 350ms batched Room persistence.</li>
+                  </ul>
+                </div>
+                <figure class="panel-media">
+                  <img
+                    src="assets/audio-sync.png"
+                    alt="OpenNotes canvas showing placed Gold Star stamp, draggable Sticky Note callout, and Voice Sync Recorder pill"
+                    width="2944"
+                    height="1840"
+                    fetchpriority="low"
+                    loading="lazy">
+                  <figcaption>Voice Sync Recorder capsule paired with movable Sticky Notes and vector stamps.</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- PANEL 4 -->
+            <div role="tabpanel" aria-labelledby="tab-bookmarks" hidden>
+              <div class="panel-card">
+                <div class="panel-copy">
+                  <span class="panel-badge">Bookmarks &amp; Study Tags</span>
+                  <h3>Instant one-tap page triage across your entire notebook.</h3>
+                  <p class="pretty-text">Star vital pages directly from the top DocumentTabBar, assign color-coded Study Tags (<strong>Exam</strong>, <strong>Formula</strong>, <strong>Important</strong>, <strong>TODO</strong>, <strong>Review</strong>, or custom tags like <strong>Midterm</strong>), and filter instantaneously across Grid Overview and Navigator Side Sheet.</p>
+                  <ul class="feature-list">
+                    <li><strong>Synchronized Everywhere:</strong> Top-bar star, stepper indicator (<code>1 / 2 ★</code>), Grid Overview, and Side Sheet share one Room source of truth.</li>
+                    <li><strong>Custom Study Tag Modal:</strong> Pick custom tag names and badge swatches with instant filter chip discovery.</li>
+                    <li><strong>O(1) Grid Lookups:</strong> Precomputed index maps keep 100+ page filtering smooth without reorder collisions.</li>
+                  </ul>
+                </div>
+                <figure class="panel-media">
+                  <img
+                    src="assets/bookmarks-grid.png"
+                    alt="OpenNotes Page Grid Overview showing Starred pages, Formula study tag badge, and bookmark filter strip"
+                    width="2944"
+                    height="1840"
+                    fetchpriority="low"
+                    loading="lazy">
+                  <figcaption>Page Grid Overview filtering with Starred count, Formula study tag pill, and crisp non-wrapping badges.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZERO-ALLOCATION ENGINE SECTION -->
+    <section class="section section--tinted" id="architecture">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="eyebrow">UNDER THE HOOD</span>
+          <h2>Engineered for 120Hz tablet responsiveness.</h2>
+          <p class="pretty-text">Every frame counts when drawing with a low-latency stylus. OpenNotes separates live active ink, static vector caches, and high-frequency overlays across dedicated hardware layers.</p>
+        </div>
+
+        <div class="engine-grid">
+          <article class="engine-card scroll-reveal">
+            <span class="engine-index">01</span>
+            <h3>3-Layer Graphics Isolation</h3>
+            <p class="pretty-text">Static strokes compile into regional identity-keyed <code>Path</code> batches while active strokes draw on an isolated GPU layer — avoiding costly full-canvas redraws.</p>
+          </article>
+
+          <article class="engine-card scroll-reveal">
+            <span class="engine-index">02</span>
+            <h3>Zero-Alloc <code>drawWithCache</code></h3>
+            <p class="pretty-text">3D toolbar instruments, stamp previews, stroke ribbons, and Home leather/Kraft cover weaves precompile geometry once instead of allocating during scroll.</p>
+          </article>
+
+          <article class="engine-card scroll-reveal">
+            <span class="engine-index">03</span>
+            <h3>Hot-State Separation</h3>
+            <p class="pretty-text">Pan/zoom transforms, laser tails, and 65ms audio playback ticks update scoped snapshot states directly — keeping toolbars and dialogs completely un-recomposed.</p>
+          </article>
+
+          <article class="engine-card scroll-reveal">
+            <span class="engine-index">04</span>
+            <h3>RGB_565 Thumbnail Pooling</h3>
+            <p class="pretty-text">LRU-budgeted thumbnail memory (24 MB), reusable mutable pixel buffers, and per-page revision flows redraw only edited pages.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHYSICAL TABLET SCREENSHOT GALLERY + LIGHTBOX -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="eyebrow">TABLET SHOWCASE</span>
+          <h2>Designed for large-screen Android tablets.</h2>
+          <p class="pretty-text">Click any interface capture below to inspect OpenNotes v0.18.0 at full resolution inside the native top-layer lightbox.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-card scroll-reveal" data-img="assets/home-atelier.png" data-caption="Atelier Studio Library: Left sidebar, Template Studio hero cards, and cached Kraft/linen notebook covers">
+            <img src="assets/home-atelier.png" alt="OpenNotes Atelier Studio Home Library screen" width="2944" height="1840" loading="lazy">
+            <span class="gallery-label">Studio Library &amp; 3D Covers</span>
+          </button>
+
+          <button type="button" class="gallery-card scroll-reveal" data-img="assets/pen-instruments.png" data-caption="3D Toolbar Instruments & Live StrokePreview Popover">
+            <img src="assets/pen-instruments.png" alt="OpenNotes Pen customization popover with live stroke preview" width="2944" height="1840" loading="lazy">
+            <span class="gallery-label">3D Instruments &amp; Live Preview</span>
+          </button>
+
+          <button type="button" class="gallery-card scroll-reveal" data-img="assets/ruler-study-tape.png" data-caption="Active Recall Study Mode & 3D Straightedge Ruler with magnetic snaps">
+            <img src="assets/ruler-study-tape.png" alt="Study Tape peeled open under 3D Straightedge Ruler" width="2944" height="1840" loading="lazy">
+            <span class="gallery-label">Study Tape &amp; 3D Ruler</span>
+          </button>
+
+          <button type="button" class="gallery-card scroll-reveal" data-img="assets/stamps-sticky.png" data-caption="Vector Stamps, Stickers Tray & Logical-Space Sticky Notes">
+            <img src="assets/stamps-sticky.png" alt="Gold Star stamp placed alongside draggable Sticky Note" width="2944" height="1840" loading="lazy">
+            <span class="gallery-label">Stamps &amp; Callout Notes</span>
+          </button>
+
+          <button type="button" class="gallery-card scroll-reveal" data-img="assets/ai-study-studio.png" data-caption="Smart Study Studio: Summary, Key Points, Offline Flashcards & Quiz Mode">
+            <img src="assets/ai-study-studio.png" alt="AI Study Studio modal showing Summary, Key Points, Flashcards, and Quiz tabs" width="2944" height="1840" loading="lazy">
+            <span class="gallery-label">Smart Study Decks &amp; Quiz</span>
+          </button>
+
+          <button type="button" class="gallery-card scroll-reveal" data-img="assets/navigator-tags.png" data-caption="Bookmarks & Study Page Tags synchronized across Grid & Page Navigator Side Sheet">
+            <img src="assets/navigator-tags.png" alt="Page Navigator Side Sheet displaying Starred pages and Formula study tag" width="2944" height="1840" loading="lazy">
+            <span class="gallery-label">Bookmarks &amp; Side Sheet Tags</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD CTA BANNER -->
+    <section class="section download-section" id="download">
+      <div class="container">
+        <div class="download-banner scroll-reveal">
+          <div class="download-copy">
+            <span class="eyebrow">RELEASE v0.18.0 · VERIFIED BUILD</span>
+            <h2>Ready for your tablet or Android phone.</h2>
+            <p class="pretty-text">Install the signed Android APK (51.4 MB, Android 7.0+ / API 24+). All 59 test suites (690 tests) pass cleanly with offline storage baked right in.</p>
+            <div class="hero-cta-row">
+              <a class="btn btn--gold btn--lg" href="https://github.com/Shubh-938croton/OpenNotes/releases/download/v0.18.0/OpenNotes-v0.18.0.apk">
+                <span>Download OpenNotes-v0.18.0.apk</span>
+                <span class="btn-meta">51.4 MB</span>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="https://github.com/Shubh-938croton/OpenNotes/releases/tag/v0.18.0" target="_blank" rel="noopener noreferrer">Release Notes</a>
+            </div>
+          </div>
+
+          <div class="release-spec-box">
+            <div class="spec-row">
+              <span>Latest Tag</span>
+              <code>v0.18.0 (code 18)</code>
+            </div>
+            <div class="spec-row">
+              <span>Target SDK</span>
+              <code>Android 16 (API 36) / Min 24</code>
+            </div>
+            <div class="spec-row">
+              <span>Automated Tests</span>
+              <code>690 / 690 Passing</code>
+            </div>
+            <div class="spec-row">
+              <span>Architecture</span>
+              <code>Jetpack Compose + Room + ML Kit</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>OpenNotes Atelier · Offline-First Android Handwriting &amp; Study Studio</p>
+      <div class="footer-links">
+        <a href="https://github.com/Shubh-938croton/OpenNotes" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/Shubh-938croton/OpenNotes/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="#top">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE TOP-LAYER SCREENSHOT LIGHTBOX DIALOG -->
+  <dialog id="lightbox-dialog" aria-labelledby="lightbox-caption">
+    <div class="lightbox-surface">
+      <div class="lightbox-bar">
+        <p id="lightbox-caption"></p>
+        <button type="button" class="btn btn--surface btn--sm" id="lightbox-close-btn" aria-label="Close preview">Close</button>
+      </div>
+      <img id="lightbox-image" src="" alt="">
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
